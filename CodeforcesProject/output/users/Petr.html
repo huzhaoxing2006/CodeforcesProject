@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Petr - Codeforces Analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+.container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+.user-card { text-align: center; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white; }
+.user-card img { border-radius: 50%; width: 100px; height: 100px; border: 3px solid white; }
+.handle { font-size: 32px; font-weight: bold; }
+.rating { font-size: 24px; color: #FF0000; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+.stat-card { background: #f0f0f0; padding: 15px; border-radius: 8px; text-align: center; }
+.stat-value { font-size: 28px; font-weight: bold; color: #333; }
+.stat-label { color: #666; margin-top: 5px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+th { background: #667eea; color: white; }
+tr:hover { background: #f5f5f5; }
+.legendary { color: #FF0000; text-shadow: 0 0 2px #000; }
+.red { color: #FF0000; }
+.orange { color: #FF8C00; }
+.purple { color: #AA00AA; }
+.blue { color: #0000FF; }
+.cyan { color: #03A89E; }
+.green { color: #008000; }
+.gray { color: #808080; }
+#chart { width: 100%; height: 400px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="user-card">
+<img src="https://userpic.codeforces.org/664/avatar/a113c1791cdcd2e1.jpg" alt="avatar">
+<div class="handle">Petr</div>
+<div class="rating">Rating: 3051 (legendary grandmaster)</div>
+<div>Max Rating: 3597 (legendary grandmaster)</div>
+<div>Country: Switzerland | Organization: Google</div>
+</div>
+<div class="stats">
+<div class="stat-card"><div class="stat-value">237</div><div class="stat-label">Total Contests</div></div>
+<div class="stat-card"><div class="stat-value">6</div><div class="stat-label">Contests (180d)</div></div>
+<div class="stat-card"><div class="stat-value">3266</div><div class="stat-label">Max Rating (180d)</div></div>
+<div class="stat-card"><div class="stat-value">1382</div><div class="stat-label">Problems Solved</div></div>
+</div>
+<h2>Contest History</h2>
+<table>
+<tr><th>#</th><th>Contest Name</th><th>Date</th><th>Rank</th><th>Rating Change</th></tr>
+<tr>
+<td>1</td>
+<td>Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)</td>
+<td>2026-05-24</td>
+<td>14</td>
+<td class="legendary">2992 → 3051</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spectral::Cup 2026 Round 1 (Codeforces Round 1094, Div. 1 + Div. 2)</td>
+<td>2026-04-26</td>
+<td>30</td>
+<td class="red">2982 → 2992</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Codeforces Round 1093 (Div. 1)</td>
+<td>2026-04-14</td>
+<td>418</td>
+<td class="red">3266 → 2982</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Codeforces Round 1073 (Div. 1)</td>
+<td>2026-01-18</td>
+<td>1</td>
+<td class="legendary">3006 → 3266</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Good Bye 2025</td>
+<td>2025-12-28</td>
+<td>168</td>
+<td class="legendary">3130 → 3006</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Codeforces Global Round 31 (Div. 1 + Div. 2)</td>
+<td>2025-12-20</td>
+<td>81</td>
+<td class="legendary">3235 → 3130</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Codeforces Global Round 30 (Div. 1 + Div. 2)</td>
+<td>2025-11-07</td>
+<td>20</td>
+<td class="legendary">3246 → 3235</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pinely Round 5 (Div. 1 + Div. 2)</td>
+<td>2025-10-31</td>
+<td>4</td>
+<td class="legendary">3104 → 3246</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Codeforces Round 1058 (Div. 1)</td>
+<td>2025-10-13</td>
+<td>30</td>
+<td class="legendary">3121 → 3104</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Squarepoint Challenge (Codeforces Round 1055, Div. 1 + Div. 2)</td>
+<td>2025-10-04</td>
+<td>25</td>
+<td class="legendary">3100 → 3121</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Codeforces Round 1053 (Div. 1)</td>
+<td>2025-09-24</td>
+<td>46</td>
+<td class="legendary">3149 → 3100</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Atto Round 1 (Codeforces Round 1041, Div. 1 + Div. 2)</td>
+<td>2025-08-08</td>
+<td>15</td>
+<td class="legendary">3093 → 3149</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Teza Round 1 (Codeforces Round 1015, Div. 1 + Div. 2)</td>
+<td>2025-04-06</td>
+<td>64</td>
+<td class="legendary">3161 → 3093</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Codeforces Round 1008 (Div. 1)</td>
+<td>2025-03-11</td>
+<td>35</td>
+<td class="legendary">3207 → 3161</td>
+</tr>
+<tr>
+<td>15</td>
+<td>IAEPC Preliminary Contest (Codeforces Round 999, Div. 1 + Div. 2)</td>
+<td>2025-01-21</td>
+<td>13</td>
+<td class="legendary">3160 → 3207</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Hello 2025</td>
+<td>2025-01-05</td>
+<td>30</td>
+<td class="legendary">3167 → 3160</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Good Bye 2024: 2025 is NEAR</td>
+<td>2024-12-29</td>
+<td>6</td>
+<td class="legendary">3036 → 3167</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Codeforces Global Round 28</td>
+<td>2024-12-20</td>
+<td>72</td>
+<td class="legendary">3096 → 3036</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Refact.ai Match 1 (Codeforces Round 985)</td>
+<td>2024-11-10</td>
+<td>35</td>
+<td class="legendary">3127 → 3096</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Codeforces Round 975 (Div. 1)</td>
+<td>2024-09-28</td>
+<td>109</td>
+<td class="legendary">3266 → 3127</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Pinely Round 4 (Div. 1 + Div. 2)</td>
+<td>2024-07-29</td>
+<td>20</td>
+<td class="legendary">3284 → 3266</td>
+</tr>
+<tr>
+<td>22</td>
+<td>EPIC Institute of Technology Round Summer 2024 (Div. 1 + Div. 2)</td>
+<td>2024-07-01</td>
+<td>20</td>
+<td class="legendary">3322 → 3284</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Codeforces Global Round 26</td>
+<td>2024-06-10</td>
+<td>12</td>
+<td class="legendary">3298 → 3322</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Codeforces Round 941 (Div. 1)</td>
+<td>2024-04-28</td>
+<td>12</td>
+<td class="legendary">3312 → 3298</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Codeforces Global Round 25</td>
+<td>2024-04-07</td>
+<td>12</td>
+<td class="legendary">3293 → 3312</td>
+</tr>
+<tr>
+<td>26</td>
+<td>think-cell Round 1</td>
+<td>2024-02-18</td>
+<td>9</td>
+<td class="legendary">3261 → 3293</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Codeforces Round 921 (Div. 1)</td>
+<td>2024-01-28</td>
+<td>8</td>
+<td class="legendary">3192 → 3261</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Hello 2024</td>
+<td>2024-01-07</td>
+<td>36</td>
+<td class="legendary">3227 → 3192</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Pinely Round 3 (Div. 1 + Div. 2)</td>
+<td>2023-12-24</td>
+<td>36</td>
+<td class="legendary">3296 → 3227</td>
+</tr>
+<tr>
+<td>30</td>
+<td>CodeTON Round 7 (Div. 1 + Div. 2, Rated, Prizes!)</td>
+<td>2023-11-26</td>
+<td>11</td>
+<td class="legendary">3281 → 3296</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Codeforces Round 908 (Div. 1)</td>
+<td>2023-11-08</td>
+<td>25</td>
+<td class="legendary">3333 → 3281</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Codeforces Round 906 (Div. 1)</td>
+<td>2023-10-29</td>
+<td>2</td>
+<td class="legendary">3134 → 3333</td>
+</tr>
+<tr>
+<td>33</td>
+<td>CodeTON Round 6 (Div. 1 + Div. 2, Rated, Prizes!)</td>
+<td>2023-09-19</td>
+<td>56</td>
+<td class="legendary">3203 → 3134</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Pinely Round 2 (Div. 1 + Div. 2)</td>
+<td>2023-08-31</td>
+<td>7</td>
+<td class="legendary">3113 → 3203</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Codeforces Round 889 (Div. 1)</td>
+<td>2023-07-30</td>
+<td>42</td>
+<td class="legendary">3158 → 3113</td>
+</tr>
+<tr>
+<td>36</td>
+<td>CodeTON Round 5 (Div. 1 + Div. 2, Rated, Prizes!)</td>
+<td>2023-06-25</td>
+<td>81</td>
+<td class="legendary">3279 → 3158</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Codeforces Round 872 (Div. 1)</td>
+<td>2023-05-08</td>
+<td>33</td>
+<td class="legendary">3381 → 3279</td>
+</tr>
+<tr>
+<td>38</td>
+<td>CodeTON Round 4 (Div. 1 + Div. 2, Rated, Prizes!)</td>
+<td>2023-04-01</td>
+<td>7</td>
+<td class="legendary">3331 → 3381</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Nebius Welcome Round (Div. 1 + Div. 2)</td>
+<td>2023-03-13</td>
+<td>8</td>
+<td class="legendary">3287 → 3331</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Codeforces Round 854 by cybercats (Div. 1 + Div. 2)</td>
+<td>2023-02-28</td>
+<td>17</td>
+<td class="legendary">3315 → 3287</td>
+</tr>
+<tr>
+<td>41</td>
+<td>VK Cup 2022 - Отборочный раунд (Engine)</td>
+<td>2023-01-15</td>
+<td>2</td>
+<td class="legendary">3271 → 3315</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Codeforces Global Round 22</td>
+<td>2022-10-01</td>
+<td>73</td>
+<td class="legendary">3426 → 3271</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Codeforces Round 814 (Div. 1)</td>
+<td>2022-08-17</td>
+<td>3</td>
+<td class="legendary">3331 → 3426</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Codeforces Round 808 (Div. 1)</td>
+<td>2022-07-17</td>
+<td>18</td>
+<td class="legendary">3381 → 3331</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Codeforces Global Round 21</td>
+<td>2022-06-26</td>
+<td>4</td>
+<td class="legendary">3281 → 3381</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Codeforces Round 800 (Div. 1)</td>
+<td>2022-06-17</td>
+<td>2</td>
+<td class="legendary">3083 → 3281</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Codeforces Round 796 (Div. 1)</td>
+<td>2022-06-04</td>
+<td>278</td>
+<td class="legendary">3338 → 3083</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Codeforces Round 794 (Div. 1)</td>
+<td>2022-05-26</td>
+<td>9</td>
+<td class="legendary">3335 → 3338</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Codeforces Global Round 20</td>
+<td>2022-04-24</td>
+<td>14</td>
+<td class="legendary">3333 → 3335</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Codeforces Round 783 (Div. 1)</td>
+<td>2022-04-20</td>
+<td>11</td>
+<td class="legendary">3325 → 3333</td>
+</tr>
+</table>
+<h2>Problem Rating Distribution</h2>
+<div id="chart"></div>
+<script>
+var chart = echarts.init(document.getElementById('chart'));
+var option = {
+title: { text: 'Problems Solved by Difficulty' },
+tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+xAxis: { type: 'category', data: ['800', '1000', '1200', '1400', '1600', '1800', '2000', '2200', '2400', '2600', '2800', '3000'] },
+yAxis: { type: 'value', name: 'Number of Problems' },
+series: [{ name: 'Problems', type: 'bar', data: [141, 50, 82, 112, 136, 151, 122, 120, 138, 119, 76, 135], itemStyle: { borderRadius: [5,5,0,0], color: '#667eea' } }]
+};
+chart.setOption(option);
+</script>
+<p><a href="../index.html">← Back to User List</a></p>
+</div>
+</body>
+</html>
